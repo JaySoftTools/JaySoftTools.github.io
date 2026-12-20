@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JaySoftTools — Tools, software, and experiments</title>
+  <meta name="description" content="JaySoftTools builds practical developer tools, software, and open-source experiments.">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121820;
+      --panel-2: #161e28;
+      --text: #e6edf3;
+      --muted: #8b98a9;
+      --line: #223040;
+      --accent: #4cc2ff;
+      --accent-2: #7c5cff;
+      --ok: #3ddc97;
+      --radius: 14px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(76, 194, 255, 0.16), transparent 60%),
+        radial-gradient(800px 480px at 85% 0%, rgba(124, 92, 255, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(100% - 40px, var(--max));
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 20, 0.72);
+      border-bottom: 1px solid rgba(34, 48, 64, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #071018;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: #35506b; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #061018;
+    }
+
+    main { padding: 64px 0 80px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 42px;
+      align-items: center;
+      padding-bottom: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px rgba(61, 220, 151, 0.12);
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+    }
+
+    .grad {
+      background: linear-gradient(100deg, var(--accent), var(--accent-2) 70%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 620px;
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(22, 30, 40, 0.9), rgba(18, 24, 32, 0.9));
+      padding: 18px;
+    }
+
+    .terminal {
+      font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #b7c4d4;
+      overflow: auto;
+    }
+
+    .terminal .prompt { color: var(--ok); }
+    .terminal .cmd { color: var(--text); }
+    .terminal .out { color: var(--muted); }
+
+    section { padding-top: 54px; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 190px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #35506b;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(76, 194, 255, 0.1);
+      border: 1px solid rgba(76, 194, 255, 0.22);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .card h3 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .card .more {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stack {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    .stat strong { display: block; font-size: 20px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    footer {
+      margin-top: 70px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      main { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <span class="mark">JS</span>
+        <span>JaySoftTools</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#software">Software</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/JaySoftTools" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+      <a class="btn" href="https://github.com/JaySoftTools?tab=repositories" target="_blank" rel="noreferrer">View repos</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="padding-top:0">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Open source · developer tools</span>
+        <h1>Practical tools.<br><span class="grad">Clean software.</span></h1>
+        <p class="lead">
+          JaySoftTools is a home for small, useful developer tools, desktop software,
+          and experiments — built to solve real problems without the bloat.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/JaySoftTools" target="_blank" rel="noreferrer">Explore on GitHub</a>
+          <a class="btn" href="#tools">Browse tools</a>
+        </div>
+      </div>
+      <div class="panel terminal" aria-label="Terminal example">
+        <div><span class="prompt">$</span> <span class="cmd">git clone https://github.com/JaySoftTools</span></div>
+        <div class="out">Cloning into 'JaySoftTools'...</div>
+        <div class="out">remote: Enumerating objects: done.</div>
+        <div class="out">remote: Counting objects: 100% done.</div>
+        <div><span class="prompt">$</span> <span class="cmd">ls</span></div>
+        <div class="out">tools/  software/  experiments/</div>
+        <div><span class="prompt">$</span> <span class="cmd">echo "build something useful"</span></div>
+        <div class="out">build something useful</div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="section-head">
+        <div>
+          <h2>Tools</h2>
+          <p>Focused utilities for everyday development.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://github.com/JaySoftTools?tab=repositories" target="_blank" rel="noreferrer">
+          <span class="icon">01</span>
+          <h3>Developer utilities</h3>
+          <p>Small command-line helpers and workflow shortcuts that remove repetitive work.</p>
+          <div class="tags"><span class="tag">CLI</span><span class="tag">Automation</span></div>
+          <span class="more">Browse repositories →</span>
+        </a>
+        <a class="card" href="https://github.com/JaySoftTools?tab=repositories" target="_blank" rel="noreferrer">
+          <span class="icon">02</span>
+          <h3>Web tools</h3>
+          <p>Lightweight browser-based utilities that run locally and stay out of your way.</p>
+          <div class="tags"><span class="tag">Web</span><span class="tag">Local-first</span></div>
+          <span class="more">Browse repositories →</span>
+        </a>
+        <a class="card" href="https://github.com/JaySoftTools?tab=repositories" target="_blank" rel="noreferrer">
+          <span class="icon">03</span>
+          <h3>Experiments</h3>
+          <p>Prototypes and side projects exploring new ideas, APIs, and interfaces.</p>
+          <div class="tags"><span class="tag">Lab</span><span class="tag">Prototype</span></div>
+          <span class="more">Browse repositories →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="software">
+      <div class="section-head">
+        <div>
+          <h2>Software</h2>
+          <p>Desktop and full-stack projects.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://github.com/JaySoftTools?tab=repositories" target="_blank" rel="noreferrer">
+          <span class="icon">A</span>
+          <h3>Desktop apps</h3>
+          <p>Native-feeling applications for Linux and cross-platform workflows.</p>
+          <div class="tags"><span class="tag">Desktop</span><span class="tag">Linux</span></div>
+          <span class="more">Browse repositories →</span>
+        </a>
+        <a class="card" href="https://github.com/JaySoftTools?tab=repositories" target="_blank" rel="noreferrer">
+          <span class="icon">B</span>
+          <h3>Services &amp; APIs</h3>
+          <p>Backend services and APIs built for reliability, clarity, and low overhead.</p>
+          <div class="tags"><span class="tag">API</span><span class="tag">Backend</span></div>
+          <span class="more">Browse repositories →</span>
+        </a>
+        <a class="card" href="https://github.com/JaySoftTools?tab=repositories" target="_blank" rel="noreferrer">
+          <span class="icon">C</span>
+          <h3>Open source</h3>
+          <p>Libraries and components shared so others can build on the same foundation.</p>
+          <div class="tags"><span class="tag">Library</span><span class="tag">Open source</span></div>
+          <span class="more">Browse repositories →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2>Projects</h2>
+          <p>Selected work and ongoing builds.</p>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="stat"><strong>Tools</strong><span>Utilities that ship</span></div>
+        <div class="stat"><strong>Software</strong><span>Apps with a purpose</span></div>
+        <div class="stat"><strong>Experiments</strong><span>Ideas in motion</span></div>
+        <div class="stat"><strong>Open</strong><span>Built in public</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 JaySoftTools. Built in public.</span>
+      <div class="foot-links">
+        <a href="https://github.com/JaySoftTools" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/JaySoftTools?tab=repositories" target="_blank" rel="noreferrer">Repositories</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
